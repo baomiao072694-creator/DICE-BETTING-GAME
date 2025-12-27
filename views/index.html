@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骰子大小竞猜游戏</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 完整的HTML结构从这里开始 -->
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-dice"></i>
+                <h1>骰子大小竞猜</h1>
+            </div>
+            <div class="user-info">
+                <div class="balance">
+                    <span>当前分数：</span>
+                    <strong id="balance">1000</strong> 分
+                </div>
+                <button id="withdrawBtn" class="btn-withdraw">
+                    <i class="fas fa-wallet"></i> 提现
+                </button>
+                <button id="rechargeBtn" class="btn-recharge">
+                    <i class="fas fa-coins"></i> 充值
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 游戏区域 -->
+            <div class="game-container">
+                <div class="game-area">
+                    <!-- 骰子区域 -->
+                    <div class="dice-container">
+                        <div class="dice" id="dice1">?</div>
+                        <div class="dice" id="dice2">?</div>
+                        <div class="dice" id="dice3">?</div>
+                    </div>
+                    
+                    <!-- 结果展示 -->
+                    <div class="result-display">
+                        <div class="sum-display">
+                            总和: <span id="sum">?</span>
+                            <span id="result-type" class="result-type"></span>
+                        </div>
+                        <div class="betting-options">
+                            <button class="bet-option active" data-bet="big">
+                                <span class="bet-label">大</span>
+                                <span class="bet-odds">1:0.98</span>
+                                <span class="bet-range">(10-18点)</span>
+                            </button>
+                            <button class="bet-option" data-bet="small">
+                                <span class="bet-label">小</span>
+                                <span class="bet-odds">1:0.98</span>
+                                <span class="bet-range">(1-9点)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 计时器 -->
+                    <div class="timer-display">
+                        <div class="timer-progress">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="timer-text">
+                            <span id="timerStatus">等待开奖</span>
+                            <span id="timer">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- 历史记录 -->
+                    <div class="history">
+                        <h3><i class="fas fa-history"></i> 最近开奖记录</h3>
+                        <div class="history-list" id="historyList">
+                            <!-- 历史记录将通过JS动态添加 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 投注面板 -->
+                <div class="betting-panel">
+                    <!-- 当前投注 -->
+                    <div class="current-bet">
+                        <h3><i class="fas fa-money-bill-wave"></i> 当前投注</h3>
+                        <div class="bet-details">
+                            <div>投注方向: <span id="currentBetType">未选择</span></div>
+                            <div>投注金额: <span id="currentBetAmount">0</span> 分</div>
+                            <div>可赢金额: <span id="potentialWin">0</span> 分</div>
+                        </div>
+                        <button id="placeBetBtn" class="btn-bet" disabled>
+                            <i class="fas fa-check-circle"></i> 确认投注
+                        </button>
+                        <button id="clearBetBtn" class="btn-clear">
+                            <i class="fas fa-times-circle"></i> 清除投注
+                        </button>
+                    </div>
+
+                    <!-- 投注金额选择 -->
+                    <div class="bet-amounts">
+                        <h3><i class="fas fa-hand-pointer"></i> 选择投注额</h3>
+                        <div class="amount-buttons">
+                            <button class="amount-btn" data-amount="1">1分</button>
+                            <button class="amount-btn" data-amount="5">5分</button>
+                            <button class="amount-btn" data-amount="10">10分</button>
+                            <button class="amount-btn" data-amount="20">20分</button>
+                            <button class="amount-btn" data-amount="50">50分</button>
+                            <button class="amount-btn" data-amount="100">100分</button>
+                            <button class="amount-btn" data-amount="500">500分</button>
+                        </div>
+                    </div>
+
+                    <!-- 最近投注 -->
+                    <div class="recent-bets">
+                        <h3><i class="fas fa-list-ol"></i> 最近投注</h3>
+                        <div class="bets-list" id="recentBets">
+                            <!-- 投注记录将通过JS动态添加 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客服信息 -->
+            <div class="customer-service">
+                <div class="cs-card">
+                    <div class="cs-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="cs-info">
+                        <h4><i class="fas fa-phone-alt"></i> 客服联系方式</h4>
+                        <p>Telegram: <code>@SB25694</code></p>
+                        <p>工作时间: 24小时在线</p>
+                        <p>服务内容: 充值问题、游戏咨询、投诉建议</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 充值模态框 -->
+    <div id="rechargeModal" class="modal">
+        <!-- 模态框内容 -->
+    </div>
+
+    <!-- 提现模态框 -->
+    <div id="withdrawModal" class="modal">
+        <!-- 模态框内容 -->
+    </div>
+
+    <!-- 提现记录模态框 -->
+    <div id="withdrawRecordsModal" class="modal">
+        <!-- 模态框内容 -->
+    </div>
+
+    <!-- 提现成功提示 -->
+    <div id="withdrawSuccessModal" class="modal">
+        <!-- 模态框内容 -->
+    </div>
+
+    <!-- 结果提示 -->
+    <div id="resultToast" class="toast"></div>
+
+    <!-- 外部库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- 自己的脚本 -->
+    <script src="/js/script.js"></script>
+</body>
+</html>

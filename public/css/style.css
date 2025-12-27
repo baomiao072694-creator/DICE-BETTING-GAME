@@ -1,0 +1,984 @@
+/* ==================== 基础样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ==================== 头部样式 ==================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: #4cc9f0;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #4cc9f0, #4361ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.balance {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.balance strong {
+    color: #4cc9f0;
+    font-size: 1.3rem;
+}
+
+.btn-recharge {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-recharge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+}
+
+/* ==================== 提现按钮样式 ==================== */
+.btn-withdraw {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-withdraw:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* ==================== 游戏区域 ==================== */
+.game-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.game-area {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== 骰子区域 ==================== */
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.dice {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.dice.rolling {
+    animation: roll 0.5s ease-in-out;
+}
+
+@keyframes roll {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==================== 结果展示 ==================== */
+.result-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sum-display {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #4cc9f0;
+}
+
+.result-type {
+    font-size: 1.2rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-left: 10px;
+}
+
+.result-type.big {
+    background: #f72585;
+    color: white;
+}
+
+.result-type.small {
+    background: #4cc9f0;
+    color: white;
+}
+
+.betting-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.bet-option {
+    flex: 1;
+    max-width: 200px;
+    padding: 20px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.bet-option.active {
+    border-color: #4361ee;
+    background: rgba(67, 97, 238, 0.1);
+}
+
+.bet-option:hover {
+    transform: translateY(-2px);
+}
+
+.bet-label {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.bet-odds {
+    color: #4cc9f0;
+    font-size: 1.2rem;
+}
+
+.bet-range {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* ==================== 计时器 ==================== */
+.timer-display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.timer-progress {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4cc9f0, #4361ee);
+    width: 100%;
+    transition: width 1s linear;
+}
+
+.timer-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#timer {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4cc9f0;
+}
+
+/* ==================== 历史记录 ==================== */
+.history h3 {
+    margin-bottom: 15px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.history-item.big {
+    border-left: 3px solid #f72585;
+}
+
+.history-item.small {
+    border-left: 3px solid #4cc9f0;
+}
+
+/* ==================== 投注面板 ==================== */
+.betting-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.current-bet {
+    margin-bottom: 30px;
+}
+
+.bet-details {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.bet-details span {
+    color: #4cc9f0;
+    font-weight: bold;
+}
+
+.btn-bet, .btn-clear {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-bet {
+    background: linear-gradient(135deg, #f72585, #b5179e);
+    color: white;
+}
+
+.btn-bet:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-bet:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.btn-clear {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-clear:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== 投注金额按钮 ==================== */
+.amount-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.amount-btn {
+    padding: 15px 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(67, 97, 238, 0.2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.amount-btn:hover {
+    background: rgba(67, 97, 238, 0.4);
+    transform: translateY(-2px);
+}
+
+.amount-btn.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+}
+
+.recent-bets {
+    margin-top: 30px;
+}
+
+.bets-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.bet-record {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bet-record.win {
+    border-left: 3px solid #4ade80;
+}
+
+.bet-record.lose {
+    border-left: 3px solid #f72585;
+}
+
+/* ==================== 客服信息 ==================== */
+.customer-service {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+}
+
+.cs-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.cs-icon {
+    font-size: 3rem;
+    color: #4361ee;
+}
+
+.cs-info h4 {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-info code {
+    background: rgba(67, 97, 238, 0.2);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: #4cc9f0;
+    font-family: monospace;
+}
+
+/* ==================== 模态框 ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.qrcode-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.qrcode-container canvas {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto 15px;
+}
+
+.address-container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.address-display {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#walletAddress {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: white;
+    font-family: monospace;
+}
+
+#copyAddressBtn {
+    background: rgba(67, 97, 238, 0.2);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#copyAddressBtn:hover {
+    background: rgba(67, 97, 238, 0.4);
+}
+
+.notice {
+    color: #fbbf24;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==================== 结果提示 ==================== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 20px 30px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    font-weight: bold;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ==================== 提现表单样式 ==================== */
+.withdraw-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #4cc9f0;
+}
+
+.form-group input {
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4361ee;
+}
+
+.amount-buttons-sm {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.amount-btn-sm {
+    padding: 10px 5px;
+    border: 1px solid rgba(67, 97, 238, 0.3);
+    background: rgba(67, 97, 238, 0.1);
+    color: #4cc9f0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.amount-btn-sm:hover {
+    background: rgba(67, 97, 238, 0.2);
+    transform: translateY(-1px);
+}
+
+.amount-btn-sm.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border-color: #4361ee;
+}
+
+.fee-display, .receive-display {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4ade80;
+}
+
+.hint {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.withdraw-notice {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+.withdraw-notice p {
+    color: #fbbf24;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.withdraw-notice ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.withdraw-notice li {
+    padding: 5px 0;
+    color: #ccc;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.withdraw-notice li:before {
+    content: "•";
+    color: #fbbf24;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+
+.btn-submit:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==================== 提现记录样式 ==================== */
+.records-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    border-color: #4361ee;
+}
+
+.records-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.record-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #4cc9f0;
+}
+
+.record-item.pending {
+    border-left-color: #fbbf24;
+}
+
+.record-item.completed {
+    border-left-color: #10b981;
+}
+
+.record-item.rejected {
+    border-left-color: #ef4444;
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.record-id {
+    font-family: monospace;
+    color: #4cc9f0;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.status-badge.completed {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.status-badge.rejected {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.record-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.record-detail {
+    font-size: 0.9rem;
+}
+
+.record-detail .label {
+    color: #94a3b8;
+}
+
+.record-detail .value {
+    color: white;
+    font-weight: 600;
+}
+
+.record-address {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    word-break: break-all;
+    color: #94a3b8;
+}
+
+/* ==================== 成功模态框样式 ==================== */
+.success-modal .modal-content {
+    max-width: 500px;
+}
+
+.success-content {
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #10b981;
+    margin-bottom: 20px;
+}
+
+.success-content h3 {
+    color: #10b981;
+    margin-bottom: 20px;
+}
+
+.success-details {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.success-details p {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.notice-text {
+    color: #fbbf24;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-view-records {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.btn-view-records:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+}
+
+/* ==================== 错误状态 ==================== */
+input.error {
+    border-color: #ef4444 !important;
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 1024px) {
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .user-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .dice-container {
+        gap: 15px;
+    }
+    
+    .dice {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+    
+    .betting-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .bet-option {
+        max-width: 100%;
+    }
+    
+    .amount-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .amount-buttons-sm {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .record-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+    .modal,
+    .toast,
+    .btn-recharge,
+    .btn-withdraw {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .game-area,
+    .betting-panel,
+    .customer-service {
+        border: 1px solid #ddd;
+    }
+}

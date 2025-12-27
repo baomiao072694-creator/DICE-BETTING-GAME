@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 骰子竞猜游戏</title>
+    <style>
+        /* 完整的后台管理样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* ... 继续添加完整样式 ... */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>骰子竞猜游戏 - 后台管理</h1>
+            <p>管理员控制面板</p>
+        </header>
+        
+        <div class="admin-container">
+            <!-- 左侧边栏 -->
+            <div class="sidebar">
+                <!-- 管理操作 -->
+                <div class="card">
+                    <h2>管理操作</h2>
+                    <div class="form-group">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" class="form-control" value="player1">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">充值金额</label>
+                        <input type="number" id="amount" class="form-control" min="1" value="100">
+                    </div>
+                    <button id="rechargeBtn" class="btn">手动充值</button>
+                    <hr style="margin: 20px 0; border-color: #444;">
+                    <button id="forceDrawBtn" class="btn">强制开奖</button>
+                    <button id="resetGameBtn" class="btn btn-danger" style="margin-top: 10px;">重置游戏</button>
+                </div>
+                
+                <!-- 系统状态 -->
+                <div class="card" style="margin-top: 20px;">
+                    <h2>系统状态</h2>
+                    <div id="systemStats">
+                        <div style="margin-bottom: 10px;">
+                            <strong>在线玩家:</strong> <span id="onlinePlayers">0</span>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <strong>当前投注:</strong> <span id="totalBets">0</span>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <strong>游戏阶段:</strong> <span id="gamePhase">等待中</span>
+                        </div>
+                        <div>
+                            <strong>倒计时:</strong> <span id="adminTimer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 主要内容区 -->
+            <div class="main-content">
+                <!-- 游戏统计 -->
+                <div class="card">
+                    <h2>游戏统计</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalGames">0</div>
+                            <div class="stat-label">总游戏局数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalBetsAmount">0</div>
+                            <div class="stat-label">总投注额</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalPayout">0</div>
+                            <div class="stat-label">总派彩额</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="platformProfit">0</div>
+                            <div class="stat-label">平台收益</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 提现管理 -->
+                <div class="card">
+                    <h2><i class="fas fa-money-check-alt"></i> 提现管理</h2>
+                    <div class="withdraw-management">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="pendingWithdraws">0</div>
+                                <div class="stat-label">待处理申请</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="todayWithdraws">0</div>
+                                <div class="stat-label">今日提现</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="totalWithdraws">0</div>
+                                <div class="stat-label">总提现额</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="successRate">0%</div>
+                                <div class="stat-label">处理成功率</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="pending">待处理</button>
+                            <button class="tab-btn" data-tab="recent">最近记录</button>
+                            <button class="tab-btn" data-tab="all">全部记录</button>
+                        </div>
+                        
+                        <div class="withdraw-list" id="adminWithdrawList">
+                            <!-- 提现申请将通过JS动态添加 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 游戏记录 -->
+                <div class="card">
+                    <h2>最近游戏记录</h2>
+                    <div style="overflow-x: auto;">
+                        <table id="gameHistory">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>骰子</th>
+                                    <th>总和</th>
+                                    <th>大小</th>
+                                    <th>时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 数据将通过JS动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 投注记录 -->
+                <div class="card">
+                    <h2>最近投注记录</h2>
+                    <div style="overflow-x: auto;">
+                        <table id="betHistory">
+                            <thead>
+                                <tr>
+                                    <th>用户</th>
+                                    <th>投注类型</th>
+                                    <th>金额</th>
+                                    <th>派彩</th>
+                                    <th>结果</th>
+                                    <th>时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 数据将通过JS动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- 后台管理脚本 -->
+    <script>
+        const socket = io();
+        const rechargeBtn = document.getElementById('rechargeBtn');
+        const forceDrawBtn = document.getElementById('forceDrawBtn');
+        const resetGameBtn = document.getElementById('resetGameBtn');
+        
+        // 初始化
+        socket.emit('adminGetData');
+        
+        // 事件监听器
+        rechargeBtn.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const amount = parseInt(document.getElementById('amount').value);
+            
+            fetch('/api/recharge', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, amount })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                socket.emit('adminGetData');
+            })
+            .catch(error => {
+                alert('充值失败: ' + error);
+            });
+        });
+        
+        forceDrawBtn.addEventListener('click', () => {
+            if (confirm('确定要强制开奖吗？')) {
+                socket.emit('forceDraw');
+            }
+        });
+        
+        resetGameBtn.addEventListener('click', () => {
+            if (confirm('确定要重置游戏吗？这会清除所有数据！')) {
+                socket.emit('resetGame');
+            }
+        });
+        
+        // Socket事件处理
+        socket.on('adminData', (data) => {
+            updateDashboard(data);
+        });
+        
+        socket.on('gameState', (state) => {
+            document.getElementById('gamePhase').textContent = 
+                state.gamePhase === 'betting' ? '下注中' : '开奖中';
+            document.getElementById('adminTimer').textContent = 
+                `${Math.floor(state.timer / 60).toString().padStart(2, '0')}:${(state.timer % 60).toString().padStart(2, '0')}`;
+        });
+        
+        socket.on('updateStats', (stats) => {
+            updateStats(stats);
+        });
+        
+        socket.on('withdrawStats', updateWithdrawStats);
+        socket.on('withdrawList', handleWithdrawList);
+        socket.on('newWithdraw', () => {
+            socket.emit('getWithdrawStats');
+            socket.emit('getPendingWithdraws');
+        });
+        
+        // 更多函数...（添加之前提供的后台管理JS函数）
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initAdminWithdraw();
+        });
+    </script>
+</body>
+</html>
